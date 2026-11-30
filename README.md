@@ -1,17 +1,35 @@
 # Ultramarine Customisation Pack Generator
 
-A static GitHub Pages website that creates a Minecraft Bedrock `.mcpack` in the browser.
+A lightweight, browser-based generator for the **Ultramarine
+customisation pack** for Minecraft Bedrock Edition.
 
-## Publish with GitHub Pages
+Choose your preferred settings on the website and download a
+ready-to-import `.mcpack` file. The pack is generated locally in your
+browser.
 
-1. Create a GitHub repository (for example, `ultramarine-customisation-pack-generator`).
-2. Upload `index.html` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then save.
-6. Open the published Pages URL.
+## Features
+
+- Generate an `.mcpack` directly from the website.
+- Configure Quick Loot:
+  - **All quick loot** --- enables all quick loot features (may
+    reduce FPS).
+  - **Chest quick loot** --- enables quick loot only on chest
+    screens.
+  - **No quick loot** --- disables both quick loot options.
+- Configure HUD Navigation:
+  - **Digital time and direction** --- displays digital time and
+    direction on the HUD (may reduce FPS).
+  - **Vanilla clock and compass** --- uses the vanilla clock and
+    compass HUD display.
+  - **No navigation display** --- disables both navigation options.
+- Toggle Hide HUD.
+- Toggle Developer Mode, with a warning displayed when it is enabled.
+- Preview the generated `global variables.json` before downloading.
+- Use a custom `pack_icon.png` supplied in the repository.
 
 ## Generated pack structure
+
+The downloaded `.mcpack` contains:
 
 ```text
 Ultramarine-customisation-pack.mcpack
@@ -21,14 +39,15 @@ Ultramarine-customisation-pack.mcpack
 └── pack_icon.png
 ```
 
-The manifest minimum engine version is fixed at `1.26.0`; the internal pack version is fixed at `1.0.0`. Quick Loot and HUD Navigation each use a three-choice dropdown. Developer Mode is placed last and displays a warning when enabled. The layout adapts to desktop and mobile screens.
+## Notes
 
-The generator uses JSZip from cdnjs, so the visitor needs an internet connection when opening the page. The pack itself is generated locally in the browser. The icon is generated as a PNG at download time.
+- The website uses JSZip from cdnjs to create the `.mcpack`, so an
+  internet connection is required when loading the generator.
+- Pack generation happens in the browser; no backend or account is
+  required.
+- The generated `global variables.json` contains the settings selected
+  on the page.
 
-## Custom pack icon
+---
 
-Upload your own `pack_icon.png` into the same repository folder as `index.html`. The generator copies that exact image into the root of the `.mcpack`; it no longer draws an icon automatically. Use a square PNG (commonly 256×256).
-
-## Changing the initial website selections
-
-In `index.html`, change the `selected` attribute on the `<option>` elements for `quickLootMode` and `navigationMode`. For example, `value="all" selected` makes All quick loot the initial selection. For the Hide HUD and Developer Mode switches, add or remove the `checked` attribute on their checkbox inputs. These are the website's initial selections; the generated pack uses whatever choices are selected when Generate is clicked.
+**Ultramarine** · Minecraft Bedrock customisation pack
