@@ -2,378 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#090d1b" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Generate a ready-to-import Ultramarine Customization .mcpack for Minecraft Bedrock Edition. Built locally in your browser."
+    />
     <title>Ultramarine Customization Pack Generator</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #080c18;
-        --panel: #111a30;
-        --panel2: #151f39;
-        --line: #273657;
-        --text: #edf3ff;
-        --muted: #9aa9c7;
-        --blue: #6b9cff;
-        --purple: #a78bfa;
-        --good: #7ee0c0;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background:
-          radial-gradient(ellipse at 15% 0%, #17264a 0, transparent 42%),
-          radial-gradient(ellipse at 90% 10%, #271a4a 0, transparent 35%),
-          var(--bg);
-        color: var(--text);
-        font:
-          15px/1.55 Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          Segoe UI,
-          sans-serif;
-        min-height: 100vh;
-      }
-      .wrap {
-        width: min(980px, calc(100% - 32px));
-        margin: 0 auto;
-        padding: 48px 0 64px;
-      }
-      .top {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 32px;
-      }
-      .logo {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #64a5ff, #9b75ff);
-        display: grid;
-        place-items: center;
-        font-weight: 900;
-        font-size: 23px;
-        color: white;
-        box-shadow: 0 8px 28px #527cff44;
-      }
-      .eyebrow {
-        font-size: 11px;
-        letter-spacing: 0.16em;
-        color: #9bb8ff;
-        font-weight: 800;
-        text-transform: uppercase;
-      }
-      h1 {
-        font-size: clamp(28px, 5vw, 42px);
-        line-height: 1.1;
-        letter-spacing: -0.04em;
-        margin: 7px 0 12px;
-      }
-      .lead {
-        color: var(--muted);
-        max-width: 680px;
-        margin: 0 0 28px;
-      }
-      .panel {
-        background: linear-gradient(145deg, #121c33ee, #0e1629ee);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 24px;
-        margin: 16px 0;
-        box-shadow: 0 18px 55px #0002;
-      }
-      .section-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 16px;
-      }
-      .section-head h2 {
-        font-size: 17px;
-        margin: 0;
-      }
-      .hint {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .fields {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-      }
-      .field {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-      }
-      .field.full {
-        grid-column: 1/-1;
-      }
-      label {
-        font-size: 13px;
-        color: #c6d2e9;
-        font-weight: 650;
-      }
-      input[type="text"],
-      input[type="number"],
-      textarea,
-      select {
-        width: 100%;
-        background: #0a1223;
-        border: 1px solid #2b3b5e;
-        color: var(--text);
-        border-radius: 11px;
-        padding: 12px 13px;
-        font: inherit;
-        outline: none;
-      }
-      input:focus,
-      textarea:focus,
-      select:focus {
-        border-color: var(--blue);
-        box-shadow: 0 0 0 3px #6b9cff20;
-      }
-      textarea {
-        min-height: 76px;
-        resize: vertical;
-      }
-      .options {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
-      }
-      .option {
-        width: 100%;
-        min-height: 82px;
-      }
-      .choice-option {
-        align-items: center;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 20px;
-      }
-      .choice-option > div {
-        flex: 1;
-        min-width: 0;
-      }
-      .choice-option select {
-        width: min(48%, 420px);
-        min-width: 260px;
-        min-height: 48px;
-        background: #0a1223;
-        border: 1px solid #34496f;
-        color: var(--text);
-        border-radius: 10px;
-        padding: 10px 12px;
-        font: inherit;
-        cursor: pointer;
-      }
-      .developer-option {
-        grid-column: auto;
-        border-color: #4b426f;
-        background: #17162d;
-      }
-      .option {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 14px;
-        background: #0b1427;
-        border: 1px solid #263655;
-        border-radius: 13px;
-        min-height: 72px;
-      }
-      .option strong {
-        display: block;
-        font-size: 14px;
-      }
-      .option small {
-        display: block;
-        color: var(--muted);
-        font-size: 12px;
-        margin-top: 2px;
-      }
-      .switch {
-        position: relative;
-        flex: none;
-        width: 46px;
-        height: 26px;
-      }
-      .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-      }
-      .track {
-        position: absolute;
-        inset: 0;
-        background: #34415d;
-        border-radius: 30px;
-        cursor: pointer;
-        transition: 0.2s;
-      }
-      .track:before {
-        content: "";
-        position: absolute;
-        width: 18px;
-        height: 18px;
-        left: 4px;
-        top: 4px;
-        background: #dbe5f7;
-        border-radius: 50%;
-        transition: 0.2s;
-      }
-      .switch input:checked + .track {
-        background: linear-gradient(90deg, #568eff, #9a78ff);
-      }
-      .switch input:checked + .track:before {
-        transform: translateX(20px);
-        background: white;
-      }
-      .actions {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 20px;
-      }
-      .btn {
-        border: 0;
-        border-radius: 12px;
-        padding: 13px 19px;
-        font-weight: 800;
-        font-size: 14px;
-        cursor: pointer;
-        color: white;
-        background: linear-gradient(100deg, #4d8fff, #906cff);
-        box-shadow: 0 8px 24px #527cff35;
-      }
-      .btn:hover {
-        filter: brightness(1.1);
-        transform: translateY(-1px);
-      }
-      .btn.secondary {
-        background: #1a2946;
-        border: 1px solid #35496f;
-        box-shadow: none;
-        color: #d9e5ff;
-      }
-      .status {
-        color: var(--good);
-        font-size: 13px;
-        min-height: 20px;
-      }
-      .preview {
-        background: #080e1b;
-        border: 1px solid #263655;
-        border-radius: 12px;
-        padding: 14px;
-        overflow: auto;
-        max-height: 270px;
-        color: #c6d7ff;
-        font:
-          12px/1.6 ui-monospace,
-          SFMono-Regular,
-          Consolas,
-          monospace;
-        white-space: pre;
-      }
-      .warning {
-        margin-top: 14px;
-        padding: 12px 14px;
-        border: 1px solid #8a6330;
-        background: #3a2918;
-        color: #ffd99a;
-        border-radius: 12px;
-        font-size: 13px;
-      }
-      .warning[hidden] {
-        display: none;
-      }
-      .footer {
-        color: #7182a5;
-        font-size: 12px;
-        text-align: center;
-        margin-top: 28px;
-      }
-      .pill {
-        border: 1px solid #34486e;
-        color: #b8caff;
-        border-radius: 30px;
-        padding: 5px 9px;
-        font-size: 11px;
-      }
-      @media (max-width: 650px) {
-        .wrap {
-          width: min(100% - 22px, 980px);
-          padding-top: 24px;
-        }
-        .panel {
-          padding: 16px;
-          border-radius: 16px;
-        }
-        .fields,
-        .options {
-          grid-template-columns: 1fr;
-        }
-        .field.full {
-          grid-column: auto;
-        }
-        .btn {
-          width: 100%;
-          min-height: 48px;
-        }
-        .actions {
-          gap: 10px;
-        }
-        .option {
-          padding: 13px;
-        }
-        .choice-option {
-          min-height: 82px;
-          gap: 12px;
-        }
-        .choice-option select {
-          width: 48%;
-          min-width: 0;
-          max-width: 52%;
-          font-size: 13px;
-          padding: 9px 8px;
-        }
-        .developer-option {
-          grid-column: auto;
-        }
-        .lead {
-          font-size: 14px;
-        }
-        .section-head {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-      }
-    </style>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2364a5ff'/%3E%3Cstop offset='1' stop-color='%239b75ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3EU%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Deferred scripts keep execution order and never block first paint -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+      defer
+    ></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/armor-stand.js" defer></script>
   </head>
   <body>
+    <noscript>
+      <p style="padding: 16px; text-align: center; color: #ffd99a">
+        JavaScript is required to generate the pack.
+      </p>
+    </noscript>
     <main class="wrap">
-      <div class="top">
-        <div class="logo">U</div>
-        <div>
-          <div class="eyebrow">Ultramarine tools</div>
-          <div style="font-weight: 800">Pack generator</div>
-        </div>
-      </div>
-      <div class="eyebrow">Minecraft Bedrock Edition</div>
-      <h1>Ultramarine Customization Pack</h1>
+      <h1>Customise Ultramarine</h1>
       <p class="lead">
-        Choose the features you want, then generate a ready-to-import
-        <b>.mcpack</b>. Your pack is built locally in your browser—no account or
-        upload required.
+        Choose different features, make custom totems and armor-stands and
+        generate a
+        <b>resource pack</b>. Your pack is built locally in your browser—no
+        account or upload required.
       </p>
 
       <section class="panel">
@@ -393,9 +59,7 @@
           </div>
           <div class="field full">
             <label for="description">Description</label
-            ><textarea id="description">
-Customization Ultramarine as per your choice.</textarea
-            >
+            ><textarea id="description">Made with  by Team Nicverse</textarea>
           </div>
         </div>
       </section>
@@ -412,7 +76,7 @@ Customization Ultramarine as per your choice.</textarea
               ><small>Choose which quick loot system to use</small>
             </div>
             <select id="quickLootMode" aria-label="Quick Loot mode">
-              <option value="all" selected>All quick loot</option>
+              <option value="all" selected>Better quick loot</option>
               <option value="chest">Chest quick loot</option>
               <option value="none">No quick loot</option>
             </select>
@@ -420,15 +84,13 @@ Customization Ultramarine as per your choice.</textarea
           <div class="option choice-option">
             <div>
               <strong>HUD Navigation</strong
-              ><small>Choose the time and direction display</small>
+              ><small>Choose the time and direction on hud</small>
             </div>
             <select id="navigationMode" aria-label="HUD navigation mode">
               <option value="digital" selected>
                 Digital time and direction
               </option>
-              <option value="vanilla" Customization>
-                Vanilla clock and compass
-              </option>
+              <option value="vanilla">Vanilla clock and compass</option>
               <option value="none">No navigation display</option>
             </select>
           </div>
@@ -444,6 +106,7 @@ Customization Ultramarine as per your choice.</textarea
               ><input
                 type="checkbox"
                 data-key="$hide_hud_enabled"
+                aria-label="Hide HUD"
                 checked /><span class="track"></span
             ></label>
           </div>
@@ -453,9 +116,10 @@ Customization Ultramarine as per your choice.</textarea
               ><small>Shows item ID and other details</small>
             </div>
             <label class="switch"
-              ><input type="checkbox" data-key="$is_dev_mode" /><span
-                class="track"
-              ></span
+              ><input
+                type="checkbox"
+                data-key="$is_dev_mode"
+                aria-label="Developer Mode" /><span class="track"></span
             ></label>
           </div>
         </div>
@@ -464,23 +128,76 @@ Customization Ultramarine as per your choice.</textarea
           item IDs and additional technical details. Enable it only if you need
           these details.
         </div>
-        <p class="hint" style="margin: 12px 0 0">
-          Quick Loot and Chest Loot cannot be enabled together. Direction and
-          Compass cannot be enabled together.
+      </section>
+
+      <section class="panel" id="totemPanel">
+        <div class="section-head">
+          <h2>03 — Custom Totem Skins</h2>
+          <span class="pill" id="skinCount">0 / 16 skins</span>
+        </div>
+        <p class="hint" style="margin: 0 0 14px">
+          Upload up to 16 skin PNGs. Skin-type is detected automatically (you
+          can override it), and you can give each totem a custom name. Select
+          exactly one skin to generate totem item texture. Supported sizes:
+          64×64 and 128×128.
         </p>
+        <label class="skin-upload" for="skinFiles">
+          <span class="upload-icon">＋</span>
+          <strong>Add skin PNGs</strong>
+          <small>Choose one or multiple PNG files · 16 maximum</small>
+          <input id="skinFiles" type="file" accept="image/png,.png" multiple />
+        </label>
+        <div id="skinList" class="skin-list">
+          <div class="skin-empty">
+            No skins added yet. Upload a skin to get started.
+          </div>
+        </div>
+        <div class="totem-result" id="totemResult" hidden>
+          <div class="totem-result-preview">
+            <canvas id="selectedTotemCanvas" width="16" height="16"></canvas>
+          </div>
+          <div class="totem-result-info">
+            <strong id="selectedTotemName">Selected totem</strong>
+            <span>Its skin will be converted into totem item texture.</span>
+          </div>
+          <span class="pill">16×16 PNG</span>
+        </div>
+        <div
+          class="hint"
+          id="skinStatus"
+          role="status"
+          aria-live="polite"
+          style="margin-top: 12px"
+        ></div>
+      </section>
+
+      <section class="panel" id="armorStandSection">
+        <div class="section-head">
+          <h2>04 — Custom Armor Stand Skins</h2>
+          <span class="pill">Optional · Multiple skins</span>
+        </div>
+        <div class="armor-panel">
+          <div class="topbar">
+            <h2>
+              Custom skins <span class="pill" id="armorCount">1 skin</span>
+            </h2>
+          </div>
+          <div id="armorSkins"></div>
+          <div class="controls">
+            <button class="secondary" id="armorAddBtn" type="button">
+              ＋ Add another skin
+            </button>
+            <button class="secondary" id="armorResetBtn" type="button">
+              Reset all
+            </button>
+          </div>
+          <div class="status" id="armorStatus"></div>
+        </div>
       </section>
 
       <section class="panel">
-        <div class="section-head">
-          <h2>03 — Generated JSON preview</h2>
-          <span class="hint">Updates as you change options</span>
-        </div>
-        <pre class="preview" id="preview"></pre>
         <div class="actions">
           <button class="btn" id="generate">Generate .mcpack</button>
-          <button class="btn secondary" id="copy">
-            Copy global variables.json
-          </button>
         </div>
         <div class="status" id="status" aria-live="polite"></div>
       </section>
@@ -488,115 +205,5 @@ Customization Ultramarine as per your choice.</textarea
         Ultramarine Customization Pack Generator · Made for Minecraft Bedrock
       </p>
     </main>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script>
-      const $ = (id) => document.getElementById(id);
-      function getVariables() {
-        const quickMode = $("quickLootMode").value;
-        const navigationMode = $("navigationMode").value;
-        return {
-          $is_quick_loot_enabled: quickMode === "all",
-          $is_chest_loot_enabled: quickMode === "chest",
-          $is_dev_mode: document.querySelector('[data-key="$is_dev_mode"]')
-            .checked,
-          $is_direction_enabled: navigationMode === "digital",
-          $is_compass_enabled: navigationMode === "vanilla",
-          $hide_hud_enabled: document.querySelector(
-            '[data-key="$hide_hud_enabled"]',
-          ).checked,
-        };
-      }
-      function updatePreview() {
-        $("preview").textContent = JSON.stringify(getVariables(), null, 2);
-      }
-      document.querySelectorAll("[data-key]").forEach((el) =>
-        el.addEventListener("change", () => {
-          if (el.dataset.key === "$is_dev_mode")
-            $("devWarning").hidden = !el.checked;
-          updatePreview();
-        }),
-      );
-      $("quickLootMode").addEventListener("change", updatePreview);
-      $("navigationMode").addEventListener("change", updatePreview);
-      updatePreview();
-      function uuid() {
-        if (crypto.randomUUID) return crypto.randomUUID();
-        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-          const r = (Math.random() * 16) | 0;
-          return (c === "x" ? r : (r & 3) | 8).toString(16);
-        });
-      }
-      async function loadPackIcon() {
-        const response = await fetch("pack_icon.png");
-        if (!response.ok)
-          throw new Error(
-            "pack_icon.png was not found. Put your PNG beside index.html in the GitHub repository.",
-          );
-        const blob = await response.blob();
-        if (blob.type && blob.type !== "image/png")
-          throw new Error("pack_icon.png must be a PNG image.");
-        return blob;
-      }
-      $("generate").addEventListener("click", async () => {
-        const status = $("status");
-        try {
-          if (typeof JSZip === "undefined")
-            throw new Error(
-              "The ZIP library could not load. Check your internet connection and try again.",
-            );
-          const packVersion = [1, 0, 0];
-          const manifest = {
-            format_version: 2,
-            header: {
-              name: "Ultramarine Customization pack",
-              description:
-                $("description").value.trim() ||
-                "Customization settings for Ultramarine.",
-              uuid: uuid(),
-              version: packVersion,
-              min_engine_version: [1, 26, 0],
-            },
-            modules: [
-              { type: "resources", uuid: uuid(), version: packVersion },
-            ],
-          };
-          const zip = new JSZip();
-          zip.file("manifest.json", JSON.stringify(manifest, null, 2));
-          zip.file(
-            "ui/global variables.json",
-            JSON.stringify(getVariables(), null, 2),
-          );
-          zip.file("pack_icon.png", await loadPackIcon());
-          const blob = await zip.generateAsync({
-            type: "blob",
-            compression: "DEFLATE",
-            compressionOptions: { level: 6 },
-          });
-          const url = URL.createObjectURL(blob),
-            a = document.createElement("a");
-          a.href = url;
-          a.download = "Ultramarine-Customization-pack.mcpack";
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-          status.textContent =
-            "Your .mcpack has been generated and downloaded.";
-        } catch (e) {
-          status.textContent = e.message;
-          status.style.color = "#ff9b9b";
-        }
-      });
-      $("copy").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(
-            JSON.stringify(getVariables(), null, 2),
-          );
-          $("status").textContent =
-            "global variables.json copied to clipboard.";
-        } catch (e) {
-          $("status").textContent =
-            "Clipboard access was blocked by your browser.";
-        }
-      });
-    </script>
   </body>
 </html>
