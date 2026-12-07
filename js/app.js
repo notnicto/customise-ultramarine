@@ -1,26 +1,5 @@
 const $ = (id) => document.getElementById(id);
 
-// Existing Ultramarine customization settings.
-function getVariables() {
-  const quickMode = $("quickLootMode").value;
-  const navigationMode = $("navigationMode").value;
-  return {
-    $is_quick_loot_enabled: quickMode === "all",
-    $is_chest_loot_enabled: quickMode === "chest",
-    $is_dev_mode: document.querySelector('[data-key="$is_dev_mode"]').checked,
-    $is_direction_enabled: navigationMode === "digital",
-    $is_compass_enabled: navigationMode === "vanilla",
-    $hide_hud_enabled: document.querySelector('[data-key="$hide_hud_enabled"]')
-      .checked,
-  };
-}
-
-document
-  .querySelector('[data-key="$is_dev_mode"]')
-  .addEventListener("change", (event) => {
-    $("devWarning").hidden = !event.target.checked;
-  });
-
 function uuid() {
   if (crypto.randomUUID) return crypto.randomUUID();
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
@@ -530,6 +509,218 @@ function buildTotemRenderController() {
   };
 }
 
+// Generate UI customization files directly from the selected options.
+// No legacy global-variable output is generated.
+const developerItemNameBindings = [
+  {
+    binding_type: "collection",
+    binding_name: "$hover_text_binding_name",
+    binding_name_override: "#item_name_text",
+    binding_collection_name: "$item_collection_name",
+  },
+  {
+    binding_name: "#item_id_aux",
+    binding_type: "collection",
+    binding_collection_name: "$item_collection_name",
+  },
+  {
+    binding_name: "#item_durability_total_amount",
+    binding_type: "collection",
+    binding_collection_name: "$item_collection_name",
+  },
+  {
+    binding_name: "#item_durability_current_amount",
+    binding_type: "collection",
+    binding_collection_name: "$item_collection_name",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name:
+      "(#total_durability + (#total_durability < #item_durability_total_amount) * 1 - (#total_durability > #item_durability_total_amount) * 1)",
+    target_property_name: "#total_durability",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name:
+      "((#item_durability_current_amount > 0) * #total_durability)",
+    target_property_name: "#current_durability",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name:
+      "(#current_durability - (#item_durability_current_amount < #current_durability) * 1)",
+    target_property_name: "#current_durability",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name:
+      "('\n§7Durability: ' + #current_durability + '/' + #total_durability)",
+    target_property_name: "#durability",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name: "(#item_id_aux / 65536)",
+    target_property_name: "#item_id",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name: "('\n§r§7Item Id Aux: ' + #item_id_aux)",
+    target_property_name: "#id_aux_new",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name:
+      "('\n§r§7Normalized Id: ' + (#item_id_aux - (#item_id * 65536)) + '§z')",
+    target_property_name: "#normalized_id",
+  },
+  {
+    binding_type: "view",
+    binding_condition: "visible",
+    source_property_name:
+      "(#item_name_text + (((#item_durability_total_amount = 0) + #durability) - ('true' + #durability) - 'false') + #item_durability_current_amount + '\n§r§7Item Id: ' + #item_id + #id_aux_new + #normalized_id)",
+    target_property_name: "#hover_text",
+  },
+  {
+    binding_type: "view",
+    source_property_name: "(not (#item_name_text = ''))",
+    target_property_name: "#visible",
+  },
+];
+
+function addUiCustomizationFiles(zip) {
+  const quickMode = $("quickLootMode").value;
+  const navigationMode = $("navigationMode").value;
+  const hideHudEnabled = document.querySelector(
+    '[data-key="$hide_hud_enabled"]',
+  ).checked;
+  const developerMode = document.querySelector(
+    '[data-key="$is_dev_mode"]',
+  ).checked;
+  const uiCommon = { namespace: "common" };
+
+  // Quick Loot: "all" uses the pack's defaults and needs no override files.
+  if (quickMode === "chest" || quickMode === "none") {
+    const chestOnly = quickMode === "chest";
+    zip.file(
+      "ui/uix/ql_main.json",
+      JSON.stringify(
+        {
+          namespace: "quick_loot",
+          quick_loot_panel: { ignored: true },
+          trade_quick_loot_panel: { ignored: true },
+          chest_instant_loot_panel: { ignored: !chestOnly },
+        },
+        null,
+        2,
+      ),
+    );
+
+    zip.file(
+      "ui/uix/tweaks_durability_viewer.json",
+      JSON.stringify(
+        {
+          namespace: "durability",
+          durability_panel: {
+            anchor_from: "bottom_right",
+            anchor_to: "bottom_right",
+            offset: [24, 4],
+          },
+          armor_grid: {
+            anchor_from: "bottom_right",
+            anchor_to: "bottom_right",
+          },
+          offhand_grid: {
+            anchor_from: "bottom_right",
+            anchor_to: "bottom_right",
+            offset: [0, -72],
+          },
+        },
+        null,
+        2,
+      ),
+    );
+
+    if (chestOnly) {
+      zip.file(
+        "ui/uix/uix_common.json",
+        JSON.stringify(
+          {
+            namespace: "common_ui",
+            custom_container_panel: { "$close_button_ignored|default": false },
+            "barrel_panel@custom_container_panel": {
+              $close_button_ignored: true,
+            },
+            "ender_chest_panel@custom_container_panel": {
+              $close_button_ignored: true,
+            },
+            "shulker_panel@custom_container_panel": {
+              $close_button_ignored: true,
+            },
+          },
+          null,
+          2,
+        ),
+      );
+    } else {
+      zip.file(
+        "ui/uix/uix_common.json",
+        JSON.stringify(
+          {
+            namespace: "common_ui",
+            custom_container_panel: { $close_button_ignored: false },
+          },
+          null,
+          2,
+        ),
+      );
+      zip.file(
+        "ui/chest_screen.json",
+        JSON.stringify(
+          {
+            namespace: "chest",
+            chest_panel: { $close_button_ignored: false },
+          },
+          null,
+          2,
+        ),
+      );
+      uiCommon["container_item/um_item_button_ref"] = { ignored: true };
+    }
+  }
+
+  // HUD Navigation and Hide HUD share one file; merge both settings first.
+  const hudTweaks = {};
+  if (navigationMode === "vanilla" || navigationMode === "none") {
+    hudTweaks["hud_info_panel/direction"] = { ignored: true };
+    hudTweaks["hud_info_panel/clock"] = { ignored: true };
+    hudTweaks.basic_info_panel = { ignored: navigationMode === "none" };
+  }
+  if (!hideHudEnabled) hudTweaks.hide_hud_button_panel = { ignored: true };
+  if (Object.keys(hudTweaks).length) {
+    zip.file(
+      "ui/uix/tweaks_hud.json",
+      JSON.stringify({ namespace: "hud_tweaks", ...hudTweaks }, null, 2),
+    );
+  }
+
+  // Developer Mode and the No Quick Loot container override share ui_common.json.
+  if (developerMode) {
+    uiCommon["highlight_slot_panel/hover_panel/item_name"] = {
+      bindings: developerItemNameBindings,
+    };
+  }
+  if (Object.keys(uiCommon).length > 1) {
+    zip.file("ui/ui_common.json", JSON.stringify(uiCommon, null, 2));
+  }
+}
+
 async function generatePack() {
   const status = $("status");
   status.style.color = "#7ee0c0";
@@ -541,11 +732,8 @@ async function generatePack() {
     const zip = new JSZip();
     const manifest = buildManifest($("description").value.trim());
     zip.file("manifest.json", JSON.stringify(manifest, null, 2));
-    zip.file(
-      "ui/global variables.json",
-      JSON.stringify(getVariables(), null, 2),
-    );
     zip.file("pack_icon.png", await loadPackIcon());
+    addUiCustomizationFiles(zip);
 
     // Optional custom armor stand skins are merged into this same resource pack.
     await window.addArmorStandFiles(zip);

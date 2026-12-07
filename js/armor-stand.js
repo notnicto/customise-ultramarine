@@ -325,10 +325,9 @@
   $("armorResetBtn").addEventListener("click", () => {
     skins = [];
     skinsRoot.innerHTML = "";
-    makeCard();
+    refreshCount();
     clearStatus();
   });
-  makeCard();
 
   window.addArmorStandFiles = addArmorStandFiles;
 })();

@@ -1129,3 +1129,11 @@ input[readonly] {
     max-width: none;
   }
 }
+
+
+/* Give the armor-stand add-skin action a little more room. */
+#armorStandSection #armorAddBtn {
+  min-width: 190px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
