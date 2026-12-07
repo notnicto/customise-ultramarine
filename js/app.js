@@ -408,7 +408,9 @@ function buildManifest(description) {
     capabilities: ["pbr"],
     modules: [{ type: "resources", uuid: uuid(), version: "1.0.0" }],
   };
-  if (skins.length) {
+  // A dropdown is only needed when the user has multiple totem skins.
+  // With a single skin, use it directly without adding a manifest setting.
+  if (skins.length > 1) {
     manifest.settings = [
       {
         type: "dropdown",
