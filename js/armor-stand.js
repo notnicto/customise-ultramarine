@@ -289,6 +289,8 @@
     if (!skins.length) return;
     validate();
     const { entity, render } = buildJson();
+    // Include the shared glow_mers texture whenever armor-stand skins are enabled.
+    zip.file("textures/entity/armor_stand/special/glow_mers.png", "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTITAUd0AAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAAGAAAAABAAAAYAAAAAEAAABQYWludC5ORVQgNS4xLjEyAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAADZp5qVybcLXwAAAAxJREFUGFdjYOD6DwABFwEKnQ1zkQAAAABJRU5ErkJggg==", { base64: true });
     zip.file("entity/armor_stand.entity.json", JSON.stringify(entity, null, 2));
     zip.file(
       "render_controllers/armor_stand.render_controllers.json",
@@ -297,6 +299,7 @@
     for (const s of skins) {
       const dir = "textures/entity/armor_stand/special/";
       const baseName = "custom_" + s.key;
+      // Include each uploaded base texture in textures/entity/armor_stand/special/.
       zip.file(dir + baseName + ".png", s.base.file);
       if (s.glow) {
         const glowName = baseName + "_glow";

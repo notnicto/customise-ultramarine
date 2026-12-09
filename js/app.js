@@ -393,13 +393,14 @@ async function addSkinFiles(fileList) {
 $("skinFiles").addEventListener("change", (e) => addSkinFiles(e.target.files));
 
 function buildManifest(description) {
+  const packName = $("packName").value.trim() || "Ultramarine Customization pack";
   const skins = uploadedSkins;
   const selected = skins.find((s) => s.isTotem) || skins[0];
   const manifest = {
     format_version: 3,
     header: {
       description: description || "Made with  by Team Nicverse",
-      name: "Ultramarine customization pack",
+      name: packName,
       uuid: uuid(),
       min_engine_version: "1.26.0",
       version: "1.0.0",
@@ -764,8 +765,12 @@ async function generatePack() {
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
+    const downloadName = ($("packName").value.trim() || "Ultramarine Customization pack")
+      .replace(/[<>:"/\\\\|?*]+/g, "")
+      .replace(/\\s+/g, "-")
+      .replace(/-+/g, "-");
     a.href = url;
-    a.download = "Ultramarine-Customization-pack.mcpack";
+    a.download = (downloadName || "Ultramarine-Customization-pack") + ".mcpack";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     status.textContent = "Your .mcpack has been generated and downloaded.";
